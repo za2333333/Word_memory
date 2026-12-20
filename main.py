@@ -7,6 +7,8 @@ from PySide2.QtUiTools import QUiLoader
 from PySide2 import QtCore
 from PySide2.QtWidgets import QFileDialog
 
+from log import *
+
 class Stats:
     def __init__(self):
         # 初始化部分参数
@@ -17,7 +19,9 @@ class Stats:
         self.ui.select_file_Button.clicked.connect(self.selectfile)
         self.intiUi()
         self.ui.pushButton.clicked.connect(self.openexcal)
+        # self.ui.pushButton.clicked.connect()
 
+    @decorate_log
     def openexcal(self):
         if (self.filePath == ['', '']) or (self.modeid == '') or ('xlsx' not in self.filePath[0]):
             QMessageBox.critical(self.ui,
@@ -29,17 +33,20 @@ class Stats:
             self.stats2 = Stats2(self.wordlist,self.modeid)
             self.stats2.ui2.show()
 
+    @decorate_log
     def intiUi(self):
         btn_group = QButtonGroup(self.ui)
         btn_group.addButton(self.ui.CNButton, 0)
         btn_group.addButton(self.ui.JPButton, 1)
         btn_group.buttonClicked.connect(self.rbtnClicked)
 
+    @decorate_log
     def rbtnClicked(self, item):
         self.modeid = item.group().checkedId()
         # print("选中项的id为：", item.group().checkedId())  # 选中选在 选项组中的id。
         # print("选中项的名称为：%s\n" % item.text())  # 选中项的文本内容
 
+    @decorate_log
     def selectfile(self):
         self.filePath = QFileDialog.getOpenFileName(
             self.ui,  # 父窗口对象
@@ -51,6 +58,7 @@ class Stats:
         self.ui.lineEdit.setText(filename)
         # print(self.filePath)
 
+    @decorate_log
     def read_excal(self):
         self.wordlist = []
         value = xlrd2.open_workbook(self.filePath[0])
@@ -70,7 +78,7 @@ class Stats2():
         self.ui2.Button2.clicked.connect(self.nextword)
 
     def checkword(self):
-        if self.sd1 == '':
+        if (self.modeid == 0 and self.ui2.ZW1.text() == '') or (self.modeid == 1 and self.ui2.RY1.text() == ''):
             QMessageBox.warning(
                 self.ui2,
                 '警告',
@@ -122,3 +130,4 @@ if __name__ == '__main__':
     stats = Stats()
     stats.ui.show()
     app.exec_()
+
