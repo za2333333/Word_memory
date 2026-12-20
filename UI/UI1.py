@@ -3,24 +3,28 @@
 ################################################################################
 ## Form generated from reading UI file 'UI1.ui'
 ##
-## Created by: Qt User Interface Compiler version 5.15.2
+## Created by: Qt User Interface Compiler version 6.4.2
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
 
-from PySide2.QtCore import *
-from PySide2.QtGui import *
-from PySide2.QtWidgets import *
-
+from PySide6.QtCore import (QCoreApplication, QDate, QDateTime, QLocale,
+    QMetaObject, QObject, QPoint, QRect,
+    QSize, QTime, QUrl, Qt)
+from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
+    QFont, QFontDatabase, QGradient, QIcon,
+    QImage, QKeySequence, QLinearGradient, QPainter,
+    QPalette, QPixmap, QRadialGradient, QTransform)
+from PySide6.QtWidgets import (QApplication, QComboBox, QHBoxLayout, QLabel,
+    QLineEdit, QPushButton, QRadioButton, QSizePolicy,
+    QVBoxLayout, QWidget)
 
 class Ui_Form(object):
     def setupUi(self, Form):
         if not Form.objectName():
             Form.setObjectName(u"Form")
-        Form.resize(401, 313)
-        self.horizontalLayout_4 = QHBoxLayout(Form)
-        self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
-        self.verticalLayout = QVBoxLayout()
+        Form.resize(471, 409)
+        self.verticalLayout = QVBoxLayout(Form)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.label = QLabel(Form)
         self.label.setObjectName(u"label")
@@ -73,20 +77,27 @@ class Ui_Form(object):
 
         self.verticalLayout.addLayout(self.horizontalLayout_2)
 
+        self.label_4 = QLabel(Form)
+        self.label_4.setObjectName(u"label_4")
+
+        self.verticalLayout.addWidget(self.label_4)
+
+        self.sheet_num_Box = QComboBox(Form)
+        self.sheet_num_Box.setObjectName(u"sheet_num_Box")
+
+        self.verticalLayout.addWidget(self.sheet_num_Box)
+
         self.horizontalLayout_3 = QHBoxLayout()
         self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
-        self.pushButton = QPushButton(Form)
-        self.pushButton.setObjectName(u"pushButton")
-        sizePolicy.setHeightForWidth(self.pushButton.sizePolicy().hasHeightForWidth())
-        self.pushButton.setSizePolicy(sizePolicy)
+        self.commit_Button = QPushButton(Form)
+        self.commit_Button.setObjectName(u"commit_Button")
+        sizePolicy.setHeightForWidth(self.commit_Button.sizePolicy().hasHeightForWidth())
+        self.commit_Button.setSizePolicy(sizePolicy)
 
-        self.horizontalLayout_3.addWidget(self.pushButton)
+        self.horizontalLayout_3.addWidget(self.commit_Button)
 
 
         self.verticalLayout.addLayout(self.horizontalLayout_3)
-
-
-        self.horizontalLayout_4.addLayout(self.verticalLayout)
 
 
         self.retranslateUi(Form)
@@ -102,5 +113,7 @@ class Ui_Form(object):
         self.label_2.setText(QCoreApplication.translate("Form", u"\u8bf7\u9009\u4e2d\u5355\u8bcd\u8868\u6587\u4ef6\uff1a", None))
         self.label_3.setText(QCoreApplication.translate("Form", u"\u6587\u4ef6\uff1a", None))
         self.select_file_Button.setText(QCoreApplication.translate("Form", u"\u6d4f\u89c8", None))
-        self.pushButton.setText(QCoreApplication.translate("Form", u"\u786e\u8ba4", None))
+        self.label_4.setText(QCoreApplication.translate("Form", u"\u8bf7\u9009\u62e9\u8868\u683c\u9875\u6570/\u8bfe\u7a0b\uff1a", None))
+        self.commit_Button.setText(QCoreApplication.translate("Form", u"\u786e\u8ba4", None))
     # retranslateUi
+
